@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-imaging-023",
+  "title": "Synthetic pathology/radiology patches",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "low",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "medical-imaging", "machine-learning", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "Synthetic imaging data (pathology/radiology patches) is a valuable but substantially more complex extension of the project: the privacy surface is different (pixel-level memorization, patient face reconstruction from radiology), the source licensing is more complex (open imaging datasets are rarer), and the generation methods (diffusion models, GANs for images) are heavier than tabular or genomic methods. This is an explicitly deferred backlog item — gated on M2 completion and a separate privacy-gate specification for imaging before any work starts. Not started until the PLAN identifies an approved open imaging source and a workable privacy gate for image data.",
+  "objective": "Design and implement a synthetic pathology/radiology patch generator from approved open-access imaging sources: define an imaging-appropriate privacy gate (pixel-level memorization + face-reconstruction attacks for radiology); implement the generator; integrate with the CI provenance and privacy-gate linters; produce a gate-passing synthetic imaging dataset with a complete data card.",
+  "acceptanceCriteria": [
+    "An approved open-access imaging source identified and recorded in sources/allowlist.yml with per-dataset license verified; controlled-access or identifiable imaging data is categorically excluded",
+    "An imaging-appropriate privacy gate defined and implemented: pixel-level near-duplicate detection; for radiology, face/identity reconstruction attack considered and mitigated; MIA adapted for imaging data",
+    "Generator implemented (e.g. diffusion model or GAN) with reproducible seeds, pinned versions, and a regeneration manifest per run",
+    "Synthetic imaging dataset generated and passes the imaging privacy gate; independent privacy audit completed",
+    "Complete data card attached with SYNTHETIC label, imaging-specific limitations (not for clinical use, not diagnostically validated), and all provenance fields",
+    "Gated on PLAN sign-off that an approved open imaging source and a workable privacy gate exist before work begins"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing a synthetic imaging patch generator with an imaging-specific privacy gate — the backlog extension that adds a third modality (imaging) to the project's portfolio.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

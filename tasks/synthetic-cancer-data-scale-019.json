@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-scale-019",
+  "title": "≥3 datasets across ≥2 modalities, archived with DOIs (privacy gate maintained)",
+  "project": "synthetic-cancer-data",
+  "type": "data",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "bioinformatics", "data-governance"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "The project's Definition of Shipped requires at least 3 privacy-gate-passing datasets across at least 2 modalities, archived with DOIs for citability and long-term access. With the tabular-clinical (011) and genomic expression (015) datasets published, this task scales to meet the ≥3/≥2 threshold by generating at least one additional dataset (second tabular or second genomic variant, or first from a third source), archiving all three with DOIs via the steward (Zenodo or institutional repository), and confirming the privacy gate is maintained across all releases. Depends on tasks 015 and 016.",
+  "objective": "Bring the project to ≥3 privacy-gate-passing synthetic datasets across ≥2 modalities, each archived with a DOI: generate at least one additional dataset (from an approved source in an existing or new modality), run the full privacy harness and independent audit per the established protocol, and coordinate with the steward to archive all three datasets with DOIs for citability.",
+  "acceptanceCriteria": [
+    "At least 3 synthetic datasets published and privacy-gate-passing (MIA AUC ≤ 0.60, zero near-duplicates, DCR clean on each) across at least 2 modalities (tabular clinical + genomic, or additional)",
+    "Each dataset has a complete data card with SYNTHETIC label, privacy-gate results, utility results, and the outputLicense field; all cards pass the CI data-card linter",
+    "All 3 datasets archived with DOIs via Zenodo or an institutional repository arranged by the steward — not orphaned if the steward seat turns over",
+    "Privacy gate independently audited for any new dataset (auditor independent of generator author)",
+    "Privacy reviewer + Domain reviewer sign off the scaled portfolio"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "≥3 privacy-gate-passing synthetic datasets across ≥2 modalities, each with a DOI and complete data card — the M3 scale deliverable and a prerequisite for the project's Definition of Shipped.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

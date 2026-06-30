@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-dp-028",
+  "title": "Formal differential-privacy training option (DP-SGD/PATE) with ε accounting across modalities",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "low",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "machine-learning", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The M0 privacy spec (task 002) defines a differential-privacy policy and the M1 pipeline (task 008) includes a DP option. This backlog task formalizes and strengthens that option: implementing full DP-SGD and/or PATE training across all modalities with rigorous ε accounting, ε composition across modalities, and a clear privacy budget ledger recorded in each data card. This strengthens the privacy gate beyond the MIA/DCR/duplicate attacks — particularly useful for the genomic and clinical-notes modalities where memorization risk is highest.",
+  "objective": "Implement formal differential-privacy training (DP-SGD and/or PATE) as a first-class option across all generation modalities with rigorous ε accounting: ε budget per modality; ε composition across a multi-step pipeline; ε recorded in the data card and regeneration manifest; integration with the CI provenance linter to verify ε is declared when DP is used.",
+  "acceptanceCriteria": [
+    "DP-SGD and/or PATE implemented for tabular clinical, genomic/transcriptomic, and (if applicable) other modalities; the DP training path is selectable at generation time",
+    "Rigorous ε accounting: per-modality ε budget tracked; ε composition across pipeline steps (data splitting, training, post-processing) accounted for using a recognized privacy accounting library (e.g. Google DP, OpenDP)",
+    "ε recorded in every data card and regeneration manifest when DP is used; CI provenance linter verifies ε is declared if the DP training path was used",
+    "Privacy/utility tradeoff documented per modality at various ε values: each modality ships a table of ε vs. MIA AUC vs. TSTR so adopters can choose the tradeoff appropriate to their use case",
+    "Maintainer + Privacy reviewer review and merge the PR; existing CI tests continue to pass"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR adding formal DP-SGD/PATE training with rigorous ε accounting across all modalities — a strengthened privacy gate that reduces reliance on post-hoc MIA/DCR evaluation alone and provides formal privacy guarantees for releases that use it.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

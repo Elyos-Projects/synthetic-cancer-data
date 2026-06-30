@@ -1,0 +1,34 @@
+{
+  "id": "synthetic-cancer-data-edu-027",
+  "title": "Patient-facing educational explainer built on a synthetic dataset",
+  "project": "synthetic-cancer-data",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "low",
+  "domain": ["cancer-research", "synthetic-data", "patient-education", "data-governance"],
+  "riskTier": "high",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "This is explicitly a HIGH risk-tier task — the only one in the backlog — because it involves patient-facing content built on a synthetic cancer dataset. Per the binding Elyos cancer guardrails and the PLAN, any patient-facing derivative leaves the medium-risk core and requires oncologist AND patient-advocate blocking review before anything ships, plus the 'not medical advice' framing. This task cannot proceed until those two reviewer seats (oncologist + patient advocate) are named and secured. The task is listed in the backlog because there is real educational value in an accessible explainer of what synthetic cancer data is and is not — but the risk escalation is non-negotiable.",
+  "objective": "Write a patient-facing educational explainer that explains what synthetic cancer data is (and is not), built on a published synthetic dataset: clearly state that the data is synthetic and not real patient data; include the 'not medical advice' framing; obtain oncologist and patient-advocate blocking review before publication; do not draw biological or clinical conclusions from the synthetic data.",
+  "acceptanceCriteria": [
+    "BLOCKING PRECONDITION: an oncologist reviewer AND a patient-advocate reviewer are named and secured before any writing begins; riskTier is high and these seats are hard blocking gates",
+    "Explainer clearly states the synthetic nature of the data in the title, introduction, and throughout: 'SYNTHETIC — NOT REAL PATIENT DATA / not for clinical use / not medical advice'",
+    "Explainer does not draw biological or clinical conclusions from the synthetic data; all statements about cancer biology or patient experience are sourced from peer-reviewed literature, not from the synthetic dataset",
+    "The 'not medical advice' framing is explicit and prominent; the explainer directs readers to qualified healthcare providers for any personal medical questions",
+    "Oncologist reviewer signs off that the content is accurate, appropriately caveated, and does not mislead patients about the nature or clinical validity of synthetic data",
+    "Patient-advocate reviewer signs off that the content is accessible, respectful, and does not create false hope or alarm",
+    "Published under CC-BY-4.0 with full provenance of the underlying synthetic dataset"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "A patient-facing educational explainer reviewed and signed off by an oncologist and a patient advocate, clearly framed as not medical advice and built on a published synthetic (not real patient) dataset.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

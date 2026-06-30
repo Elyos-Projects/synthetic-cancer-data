@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-sources-006",
+  "title": "Analyze & record first ≥3 candidate sources (≥1 approved open-access/aggregate)",
+  "project": "synthetic-cancer-data",
+  "type": "research",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "data-licensing", "bioinformatics", "privacy"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "No data can enter the synthetic-cancer-data pipeline until it has an approved entry in sources/allowlist.yml per the license/access policy (001). This task performs the M0 source analysis: researching candidate open-access/aggregate/de-identified sources (TCGA open-access tier, GEO, SEER-style aggregate statistics, PRIDE), verifying per-resource/version license terms, confirming access class, and recording results in the allow-list schema. Controlled-access (dbGaP/EGA/biobanks) and non-commercial (COSMIC/OncoKB) sources are auto-rejected. The output unblocks M1 generation. Depends on the sources/allowlist.yml schema from task 001.",
+  "objective": "Analyze and record ≥3 candidate data sources in sources/allowlist.yml: verify per-source/version license and access class (open-access, aggregate, or de-identified only); apply the controlled-access and non-commercial rejection rules; reach at least 1 entry with status: approved so that M1 generation can proceed; document the rationale for each decision and any caveats (e.g. per-file term verification notes).",
+  "acceptanceCriteria": [
+    "At least 3 candidate sources are analyzed and recorded in sources/allowlist.yml with all required fields: name, custodian, URL, modality, access class, license/reuse basis, controlled-access check, non-commercial check, specific-version, and status",
+    "At least 1 source reaches status: approved (open-access, aggregate, or de-identified; not controlled-access; not non-commercial in the generative set) — unblocking M1 generation",
+    "Any controlled-access source (dbGaP, EGA, individual-level biobanks) is recorded with status: rejected and the reason noted; same for any non-commercial source (COSMIC, OncoKB) in the generative set",
+    "Per-resource/version license terms are verified for the specific file or version used, not inferred from the database's general reputation; caveats and verification notes are recorded",
+    "A prose analysis document summarizes the sources surveyed, the access-class determination rationale, and any open questions (e.g. per-series GEO term variations)",
+    "License/access reviewer signs off each approved and rejected entry"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "Populated sources/allowlist.yml entries for ≥3 sources (≥1 approved) plus a prose source-analysis document — the prerequisite that unblocks synthetic-cancer-data-pipeline-008 and all M1 generation work.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

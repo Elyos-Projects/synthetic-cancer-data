@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-utilityharness-010",
+  "title": "Implement the utility-evaluation harness (fidelity battery + TSTR)",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "machine-learning", "bioinformatics", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The utility-evaluation spec (task 005) defines the fidelity battery and TSTR benchmark but does not implement them. This task implements the utility harness as runnable Python code: per-feature KS statistics, marginal distributions, correlation/coverage metrics, propensity-score MSE, and the TSTR benchmark (train on synthetic, test on real holdout, compare to train-on-real baseline). The harness must emit a machine-readable utility report for inclusion in the data card, and must support honest publication of the privacy/utility tradeoff. Depends on task 005 (utility spec) and task 004 (repo skeleton).",
+  "objective": "Implement the utility-evaluation harness in Python per the M0 utility spec (task 005): per-feature KS statistics, marginal distributions, pairwise correlation structure, population coverage, propensity-score MSE, and the TSTR benchmark (train on synthetic, test on real holdout, vs. train-on-real baseline); emit a machine-readable utility report for inclusion in the data card.",
+  "acceptanceCriteria": [
+    "Implements the statistical-fidelity battery: per-feature Kolmogorov-Smirnov (KS) statistics, marginal distribution comparisons, pairwise correlation structure, population coverage metric, and propensity-score mean squared error (MSE)",
+    "Implements the TSTR benchmark: trains a downstream model on the synthetic training set, tests on the real held-out set, and computes the same metric against a train-on-real baseline; the TSTR gap is reported honestly",
+    "Emits a machine-readable utility report (JSON or YAML) containing all fidelity battery scores and the TSTR result vs. baseline; report is suitable for inclusion in the data card",
+    "Harness is reusable: parameterized by dataset and target variable so it can be applied to multiple modalities (tabular clinical in M1, genomic in M2)",
+    "Domain reviewer + Maintainer review and merge the PR; CI runs utility harness in the test suite"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing the utility-evaluation harness as runnable Python code — the harness used by synthetic-cancer-data-dataset-011, synthetic-cancer-data-audit-012, and all subsequent releases to produce honest utility reports published alongside the privacy-gate results.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

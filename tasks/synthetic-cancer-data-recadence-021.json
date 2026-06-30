@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-recadence-021",
+  "title": "Privacy re-evaluation cadence: re-test published releases against the updated attack suite",
+  "project": "synthetic-cancer-data",
+  "type": "maintenance",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "bioinformatics", "machine-learning"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Privacy attacks improve over time. A dataset that passed the M0 privacy gate at release may be more vulnerable to an updated attack suite a year later. The M0 privacy spec defines a re-evaluation cadence, and the data card records the attack-suite version each release passed. This task operationalizes that cadence: defining the re-test schedule, running it against published releases, and establishing the response protocol (re-generate, withdraw, or flag) for releases that no longer pass. Depends on tasks 015 and 019 (published releases to re-test).",
+  "objective": "Operationalize the privacy re-evaluation cadence: run the current attack suite against all published releases; update data cards with the attack-suite version and re-test outcome; establish the response protocol for releases that no longer pass (re-generate, withdraw, or flag); schedule and document the ongoing re-test cadence.",
+  "acceptanceCriteria": [
+    "All published releases re-tested against the current attack suite: MIA, attribute-inference, DCR, and near-duplicate detection all re-run; results recorded",
+    "Data cards updated with the attack-suite version each release passed (and the current re-test result) so staleness is traceable",
+    "Response protocol documented and applied: a release that no longer passes any threshold is flagged, re-generated, or withdrawn — never left in a published state that fails the current gate",
+    "Re-evaluation cadence defined and scheduled: cadence period, trigger events (new attack suite version, new attack published), and responsible reviewer documented",
+    "Privacy reviewer signs off the cadence document and the re-test results"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "A privacy re-evaluation cadence document and re-test results for all published releases — the M3 staleness fail-safe that ensures published datasets remain privacy-gate-passing as attacks evolve.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-dataset-011",
+  "title": "Generate synthetic tabular-clinical dataset v0 (passes the privacy gate)",
+  "project": "synthetic-cancer-data",
+  "type": "data",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "bioinformatics"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "With the generation pipeline (008), privacy harness (009), and utility harness (010) implemented, this task produces the first actual synthetic tabular-clinical dataset. The source must be an approved open-access/aggregate/de-identified entry in sources/allowlist.yml; the holdout must be frozen before generation; and the resulting dataset must pass the full privacy gate (MIA AUC ≤ 0.60, zero near-duplicates, DCR clean) before any publication. The dataset does not publish until the independent audit in task 012 signs off. This is the M1 kill-gate: if a useful and gate-passing dataset cannot be produced, M2 expansion pauses.",
+  "objective": "Run the generation pipeline on an approved tabular-clinical source to produce synthetic tabular-clinical dataset v0: freeze the holdout split; generate with reproducible seeds/versions/manifest; run the privacy harness and confirm all thresholds pass; run the utility harness and record the fidelity/TSTR results; attach a complete data card with the mandatory SYNTHETIC label; do not publish until task 012 independent audit signs off.",
+  "acceptanceCriteria": [
+    "Dataset generated from a source with status: approved in sources/allowlist.yml; no controlled-access or non-commercial input used; input-provenance manifest records exact source version and hash",
+    "Privacy gate passes: MIA AUC ≤ 0.60 (confirmed by the privacy harness); zero synthetic records within the near-duplicate threshold of any real training record; DCR synthetic↔train not systematically closer than synthetic↔holdout",
+    "Utility report published honestly: fidelity battery scores and TSTR vs. train-on-real baseline recorded; privacy/utility tradeoff stated explicitly rather than hidden",
+    "Complete data card attached: all required fields present including sources+licenses+access class, generation method+seeds+library versions+ε if DP, privacy-gate results, utility results, known limitations, intended use, and the mandatory SYNTHETIC label; card passes the CI data-card linter",
+    "Dataset is reproducible from its regeneration manifest (seeds, versions, input hashes)",
+    "Dataset does not publish until synthetic-cancer-data-audit-012 independent privacy audit signs off (kill-gate: if gate-passing + useful dataset cannot be produced, record the go/no-go decision and escalate before M2 begins)"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "Synthetic tabular-clinical dataset v0 with regeneration manifest, privacy-gate results, utility report, and complete data card — ready for independent audit in task 012 and, upon sign-off, publication under the declared license.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC0-1.0"
+}

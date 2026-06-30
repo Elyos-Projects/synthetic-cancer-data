@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-proteomics-025",
+  "title": "Synthetic proteomics dataset from PRIDE-open",
+  "project": "synthetic-cancer-data",
+  "type": "data",
+  "lane": "donated",
+  "priority": "low",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "proteomics", "bioinformatics"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "PRIDE (ProteomicsDB Identification of Experiments) is a public proteomics repository with datasets commonly licensed CC-BY or CC0. Synthetic proteomics data would extend the project's portfolio to a third scientific modality (alongside tabular clinical and genomic/transcriptomic). Each PRIDE dataset carries its own license terms — per-dataset license verification is required before any source enters the allow-list. This is a deferred backlog item; the PRIDE source must be verified and approved before generation begins.",
+  "objective": "Generate a synthetic proteomics dataset from a PRIDE-open source: verify the per-dataset PRIDE license and record in sources/allowlist.yml; adapt the generation pipeline for proteomics data; run the privacy harness; conduct an independent audit; attach a complete data card; publish under the verified output license.",
+  "acceptanceCriteria": [
+    "A specific PRIDE dataset selected and its per-dataset license terms verified (not just the PRIDE portal's general terms); recorded in sources/allowlist.yml with status: approved and the specific license noted",
+    "Generation pipeline adapted for proteomics data (e.g. intensity matrices, peptide/protein abundance); reproducible seeds, pinned versions, regeneration manifest",
+    "Privacy gate passes: MIA AUC ≤ 0.60, zero near-duplicates, DCR clean; a DCR distance metric appropriate for proteomics intensity matrices used",
+    "Independent privacy audit completed by a reviewer independent of the generator's author",
+    "Complete data card attached with SYNTHETIC label, PRIDE source provenance, per-dataset license, privacy-gate results, and utility results; passes CI data-card linter",
+    "Dataset published under the license consistent with the PRIDE source's terms (CC0-1.0 or CC-BY-4.0 depending on the verified per-dataset license)"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A gate-passing synthetic proteomics dataset from a verified PRIDE-open source, with complete data card and independent audit — extending the project's portfolio to a third scientific modality.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

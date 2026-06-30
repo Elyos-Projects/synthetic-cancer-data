@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-partner-013",
+  "title": "Identify & engage ≥1 candidate steward/adopter for the synthetic fixtures",
+  "project": "synthetic-cancer-data",
+  "type": "research",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "community"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "The project's Definition of Shipped requires at least one named steward who has actually used the synthetic data in method, teaching, or CI work. The M0 outreach (task 007) started the candidate list; now that M1 has a gate-passing dataset and harness, this task moves from outreach to active engagement: sharing the dataset and fixtures with at least one candidate and confirming their interest and willingness to adopt. Depends on task 007 (initial outreach status).",
+  "objective": "Advance steward/adopter engagement from initial outreach to at least one active candidate who has reviewed the M1 synthetic dataset and expressed concrete intent to use it (in method development, CI, teaching, or archival work); document the engagement status and agreed next steps; update the build-vs-mothball decision timeline.",
+  "acceptanceCriteria": [
+    "At least 1 candidate steward/adopter has been engaged with the M1 synthetic dataset and has reviewed it or is actively reviewing it",
+    "The candidate's intended use is documented (method development, CI fixtures, teaching, archival hosting, or other concrete use case)",
+    "The engagement status is recorded: response received, next meeting or action agreed, timeline for adoption decision",
+    "The build-vs-mothball decision timeline is updated with the current adoption status and a concrete decision date",
+    "Progress reviewed and noted by the Maintainer"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "An updated steward-outreach tracking document recording active engagement with ≥1 candidate, their intended use, and an updated build-vs-mothball decision timeline — the M1 partner-engagement deliverable that advances toward the Definition of Shipped.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

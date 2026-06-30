@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-utility-005",
+  "title": "Utility-evaluation spec (fidelity battery + TSTR with real baseline)",
+  "project": "synthetic-cancer-data",
+  "type": "design-spec",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "machine-learning", "bioinformatics", "privacy"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "Privacy and utility are in tension: a more privacy-preserving synthetic dataset is often less statistically faithful. The project's success depends on honestly characterizing this tradeoff — not hiding it. The M0 utility-evaluation spec defines the fidelity battery and the Train-on-Synthetic/Test-on-Real (TSTR) benchmark that the utility harness (010) implements and that every release reports against. The spec must be grounded in the project's M0 privacy spec (002) because the two are interdependent. No steward or reviewer is yet secured.",
+  "objective": "Write the utility-evaluation specification defining: the statistical-fidelity battery (per-feature KS statistics, marginal distributions, correlation structure, coverage, propensity-score MSE); the TSTR benchmark protocol (train a downstream model on synthetic data, test on real holdout, compare to train-on-real baseline); the reporting format (honest per-release tradeoff statement between privacy gate results and utility metrics); and the per-dataset tolerance bounds for TSTR.",
+  "acceptanceCriteria": [
+    "Defines the statistical-fidelity battery: per-feature Kolmogorov-Smirnov (KS) statistics, marginal distributions, pairwise correlation structure, population coverage, and propensity-score mean squared error (MSE)",
+    "Defines the TSTR benchmark protocol: a downstream task trained on synthetic data and tested on a real held-out set, compared against a train-on-real baseline, with the metric and model class specified",
+    "Specifies the reporting format: each release publishes a utility report that states the privacy/utility tradeoff explicitly (TSTR gap, fidelity scores) rather than hiding it",
+    "Defines per-dataset tolerance bounds for TSTR: the declared acceptable deviation from the train-on-real baseline is documented per release, not fixed to a single universal number",
+    "Reviewed and signed off by the Privacy reviewer and Domain reviewer"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A reviewed utility-evaluation specification document (e.g. docs/utility-eval-spec.md) that synthetic-cancer-data-utilityharness-010 implements and that all generation/audit tasks (011, 012, 015) apply when publishing releases.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

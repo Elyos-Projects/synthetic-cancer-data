@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-privacyharness-009",
+  "title": "Implement the privacy-evaluation harness (MIA/attribute/DCR/duplicate) per the M0 spec",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "machine-learning", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "The privacy-evaluation specification (task 002) defines the attack battery and thresholds but does not implement them. This task implements the privacy harness as runnable Python code: the MIA attack (balanced member/non-member from train vs. holdout), the attribute-inference test, the DCR comparison (synthetic↔train vs. synthetic↔holdout), and exact/near-duplicate detection. The harness must emit a machine-readable privacy report with pass/fail flags against the M0 thresholds and must be wired as a blocking CI gate — a failing dataset cannot be published. No raw real records may appear in the report output.",
+  "objective": "Implement the privacy-evaluation harness in Python per the M0 privacy spec (task 002): membership-inference attack (balanced sets from train/holdout splits), attribute-inference test, DCR distribution comparison (synthetic↔train vs. synthetic↔holdout), and exact + near-duplicate detection; emit a machine-readable privacy report (aggregate metrics only, no raw real records); wire the harness as a blocking CI gate.",
+  "acceptanceCriteria": [
+    "Implements membership-inference attack (MIA): balanced member/non-member sets drawn from the training split and the holdout split; reports AUC with a clear pass (≤ 0.60) / fail flag",
+    "Implements attribute-inference test: tests whether sensitive attributes are inferable from synthetic records better than from marginals alone; reports the inference advantage with a pass/fail flag",
+    "Implements DCR comparison: computes synthetic↔train and synthetic↔holdout distance distributions; reports whether synthetic↔train is systematically closer than synthetic↔holdout with a pass/fail flag",
+    "Implements exact + near-duplicate detection: exhaustive (or blocking-based for large datasets) scan of the synthetic release against the training split; reports the count of near-duplicates with a pass (zero) / fail flag",
+    "Emits a machine-readable privacy report (JSON or YAML) with all metric values and pass/fail outcomes; no raw real records are embedded in the report — aggregate metrics only",
+    "Wired as a blocking CI gate: a dataset whose privacy report contains any failing flag cannot be marked publishable; Privacy reviewer reviews and merges the PR"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing the privacy-evaluation harness as runnable Python code with a blocking CI gate — the harness that synthetic-cancer-data-dataset-011 and all subsequent dataset releases must pass, and that synthetic-cancer-data-audit-012 re-runs independently.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-notes-026",
+  "title": "Synthetic de-identified-style clinical notes (text)",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "low",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "natural-language-processing", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "Synthetic clinical notes (text) would be highly valuable for NLP method development on cancer documents without using real patient notes. However, this is the highest-privacy-risk synthetic modality: large language models have high memorization rates for text, and clinical notes contain names, dates, and incidental identifiers that make memorization especially dangerous. The project's PLAN flags this as requiring DP (DP-SGD/PATE) and a strict privacy gate as mandatory (not optional). This is a deferred backlog item requiring extra care. Must not use any controlled-access or identifiable clinical notes source.",
+  "objective": "Implement a synthetic clinical-notes generator from approved, openly-licensed de-identified text sources: apply differential privacy (DP-SGD or PATE) with declared ε budget as mandatory for this modality; implement a strict text-specific privacy gate including verbatim-memorization detection and near-duplicate detection; produce a gate-passing synthetic notes dataset with a complete data card.",
+  "acceptanceCriteria": [
+    "Source is an approved, openly-licensed de-identified text corpus (not any controlled-access or identifiable notes source); per-source license verified and recorded in sources/allowlist.yml",
+    "Differential privacy applied as mandatory for this modality: DP-SGD or PATE with declared ε budget recorded in the data card and the regeneration manifest",
+    "Text-specific privacy gate implemented: verbatim-memorization detection (no generated note reproduces a span of the training text beyond a threshold); near-duplicate detection adapted for text (e.g. n-gram or embedding similarity); MIA adapted for text",
+    "All thresholds met: MIA AUC ≤ 0.60, zero verbatim near-duplicates, DCR clean; independent privacy audit completed",
+    "Complete data card with SYNTHETIC label, the mandatory 'not real patient data / not for clinical use' label, DP ε value, and honest limitations (text memorization risk higher than tabular; ε tradeoff documented)"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing a DP-backed synthetic clinical-notes generator with a strict text-specific privacy gate — the highest-risk text modality, with mandatory DP and the strictest memorization controls.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

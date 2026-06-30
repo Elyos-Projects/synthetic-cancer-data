@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-pipeline-008",
+  "title": "Privacy-by-design generation pipeline for tabular clinical (reproducible: seeds/versions/manifest)",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "machine-learning", "bioinformatics", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "With the M0 gates in place (allow-list, privacy spec, data-card schema, repo skeleton, and utility spec) and at least one approved source from task 006, M1 can begin. This task implements the end-to-end generation pipeline for synthetic tabular-clinical data: source ingestion from allow-listed inputs only, a frozen holdout split, a privacy-by-design generative model (marginal/copula, Bayesian network, VAE/GAN, or DP-trained variant), and a reproducibility manifest per run. The pipeline must integrate with the CI provenance linter from task 004. No raw real records may appear in logs, manifests, or committed files.",
+  "objective": "Implement the Python generation pipeline for synthetic tabular-clinical data: ingest only allow-listed approved sources; freeze and record the holdout split before any generation; run a privacy-by-design generative model (with a DP option declaring ε per the M0 spec); emit a per-run regeneration manifest (inputs + hashes + seeds + library versions); integrate with the CI provenance linter; produce no logs/commits containing raw real records.",
+  "acceptanceCriteria": [
+    "Pipeline consumes only inputs with status: approved in sources/allowlist.yml; the CI input-provenance linter blocks any non-allow-listed input before generation runs",
+    "Holdout split is frozen before generation begins: split seed and ratio are recorded in the regeneration manifest; the generator never reads the holdout split during training",
+    "Generation is fully reproducible: fixed seeds, pinned model/library versions, environment lockfiles, and a per-dataset regeneration manifest (inputs + hashes + seeds + versions) are emitted at the end of each run",
+    "At least one privacy-by-design generation method is implemented (marginal/copula, Bayesian network, or similar); a DP option (DP-SGD or PATE) with declared ε budget is available if the M0 spec requires it for tabular data",
+    "No raw real records appear in logs, regeneration manifests, committed files, or CI output; aggregate metrics only in any output artifact",
+    "Maintainer + Privacy reviewer review and merge the PR; CI provenance linter passes green"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing the tabular-clinical generation pipeline with reproducibility manifest, holdout-split protocol, and CI provenance integration — the pipeline that synthetic-cancer-data-dataset-011 runs to produce the first gate-passing synthetic dataset.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}
