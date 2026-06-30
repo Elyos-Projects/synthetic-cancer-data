@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-multiomics-024",
+  "title": "Linked multi-omics synthetic records (clinical + expression + mutation)",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "low",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "genomics", "bioinformatics", "machine-learning", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "Linked multi-omics synthetic records — records that combine a synthetic clinical row, an expression profile, and a mutation profile for the same synthetic 'patient' — are significantly more useful for method development than unimodal data, but also substantially harder to generate with good privacy properties: the correlated generation across modalities creates additional re-identification surface (knowing the expression profile might help infer the clinical attributes even if each modality separately passes the gate). This is a deferred backlog item requiring careful privacy analysis of the correlated-generation problem before starting.",
+  "objective": "Implement a correlated multi-omics synthetic record generator that produces linked clinical + expression + mutation records for each synthetic 'patient': design the correlated generation approach; extend the privacy harness with cross-modal re-identification attacks; implement the generator from approved sources; produce a gate-passing multi-omics dataset with a complete data card.",
+  "acceptanceCriteria": [
+    "Correlated generation approach designed and documented: how clinical, expression, and mutation modalities are jointly generated to preserve inter-modality correlations while maintaining privacy",
+    "Privacy harness extended with cross-modal re-identification attacks: knowing one modality must not enable inference of another beyond what the marginals allow; MIA and attribute-inference run across modalities",
+    "Generator implemented from approved open-access sources (e.g. TCGA open tier for all three modalities) with reproducible seeds, pinned versions, and regeneration manifest",
+    "Multi-omics dataset passes the extended privacy gate; independent privacy audit completed",
+    "Complete data card with SYNTHETIC label, multi-modal provenance, and honest limitations (correlated generation; harder privacy/utility tradeoff acknowledged)",
+    "Privacy/utility tradeoff published honestly: correlated generation often reduces fidelity; tradeoff stated in the utility report"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing correlated multi-omics synthetic record generation with extended cross-modal privacy evaluation — the backlog item that enables the most realistic synthetic substrate for cancer method development.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

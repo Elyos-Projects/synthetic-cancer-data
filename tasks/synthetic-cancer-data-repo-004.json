@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-repo-004",
+  "title": "Repo skeleton (TS tooling + Python pipeline env) + CI with provenance/privacy-gate/data-card linter",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "software", "bioinformatics"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The synthetic-cancer-data project uses a polyglot stack: TypeScript/ESM/pnpm for the catalog, data-card validator, CI linter, and Elyos-facing surface; Python for the generation pipeline and privacy/utility evaluation. Before any data work begins, the repo skeleton must exist with both environments correctly configured, lockfiles pinned, and CI wired with the three blocking gates: a provenance linter (rejects runs referencing non-allow-listed inputs), a privacy-gate linter (blocks datasets that lack passing privacy results), and a data-card linter (blocks publishing without a complete card). Depends on 001 (allow-list schema), 002 (privacy spec), and 003 (data-card schema).",
+  "objective": "Stand up the repository skeleton with a TypeScript/ESM/pnpm workspace and a pinned Python pipeline environment (lockfiles), both running in CI; wire the three blocking CI gates: input-provenance linter (rejects non-allow-listed inputs), privacy-gate linter (fails builds for datasets missing passing privacy results), and data-card linter (fails builds for incomplete cards); emit a regeneration manifest per generation run.",
+  "acceptanceCriteria": [
+    "TypeScript/ESM/pnpm workspace and a pinned Python pipeline environment coexist in the repo; both run in CI; pnpm build && pnpm test && pnpm lint green",
+    "CI provenance linter fails the build if a generation run references an input not in sources/allowlist.yml with status: approved",
+    "CI privacy-gate linter fails the build if a dataset lacks recorded privacy-gate results or if those results do not meet the M0 thresholds",
+    "CI data-card linter fails the build if a dataset is marked for publishing without a complete, schema-valid data card",
+    "Regeneration manifest (inputs + hashes + seeds + library versions) is emitted per generation run and recorded alongside the dataset",
+    "Maintainer reviews and merges the PR; CI stays green on subsequent runs"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR introducing the repository skeleton with TS/Python dual-environment CI and the three blocking linters (provenance, privacy-gate, data-card) — the infrastructure on which all M1+ generation and harness tasks depend.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

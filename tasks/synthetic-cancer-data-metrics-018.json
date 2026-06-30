@@ -1,0 +1,31 @@
+{
+  "id": "synthetic-cancer-data-metrics-018",
+  "title": "Reuse-metrics tracking (downloads/fixture installs) + quarterly outcome report template",
+  "project": "synthetic-cancer-data",
+  "type": "maintenance",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "software", "data-governance"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "The project's success metrics are outcome-based: dataset downloads, fixture installs, and documented adopter usage — not raw dataset count, rows generated, or PRs merged. To track these honestly, reuse-metric collection must be set up and a quarterly outcome report template defined. This task sets up the tracking infrastructure and template. Depends on task 017 (catalog/explorer, which surfaces the download links).",
+  "objective": "Set up reuse-metrics tracking for downloads and fixture installs from the catalog/explorer; define a quarterly outcome report template covering gate-passing releases, MIA/DCR/duplicate results (must stay within thresholds), utility (TSTR) trends, adopter usage, and downloads; publish the first report template and tracking configuration.",
+  "acceptanceCriteria": [
+    "Download and fixture-install metrics are tracked from the catalog/explorer: at minimum, aggregate download counts per dataset version; no individual visitor PII collected",
+    "A quarterly outcome report template is defined covering: number of gate-passing published releases, MIA/DCR/duplicate results per release (confirmed within thresholds), utility TSTR trend, documented adopter uses, and dataset downloads/fixture installs",
+    "The template explicitly excludes vanity metrics (raw dataset count, rows generated, PRs merged) and reports outcome-based metrics only",
+    "First instance of the template populated with baseline values (zero for download/adopter metrics if not yet available); Maintainer reviews and merges"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "Reuse-metrics tracking configuration and a quarterly outcome report template — the M2 sustainability deliverable ensuring the project tracks real-world impact rather than activity metrics.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-fixtures-016",
+  "title": "Package drop-in CI test fixtures + TSTR benchmark harness for an OSS cancer tool",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "software", "bioinformatics"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "A core deliverable of the project is enabling open-source cancer tools to run CI tests without a data-access agreement. With the first synthetic tabular-clinical (011) and genomic (015) datasets published, this task packages them as installable drop-in fixtures usable in any downstream project's CI. The TSTR benchmark harness is also packaged as reusable infrastructure. The fixtures must install cleanly, include documented usage and license metadata, and require no data-access agreement. Depends on tasks 011 and 015.",
+  "objective": "Package the gate-passing synthetic datasets (011, 015) as installable drop-in CI test fixtures for open-source cancer tools: define a clear fixture schema and install path; verify clean install and usage in an example open-source cancer tool's CI without a data-access agreement; package the TSTR benchmark harness as a reusable downstream dependency with documented usage and license metadata.",
+  "acceptanceCriteria": [
+    "Fixtures install cleanly (e.g. via pip or a versioned download) and run in at least one example open-source cancer tool's CI without any data-access agreement",
+    "Fixtures include documented usage: how to install, how to reference in CI, what each fixture represents (modality, schema, synthetic label), and the license under which it is redistributable",
+    "TSTR benchmark harness packaged as a reusable downstream dependency: documented interface for downstream projects to run their own TSTR baseline, with example usage",
+    "All fixture artifacts carry the mandatory SYNTHETIC label and the no-biological/clinical-claims usage policy",
+    "Maintainer reviews and merges the PR; CI green"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR packaging the synthetic datasets as drop-in CI test fixtures and the TSTR benchmark harness as a reusable library — the M2 deliverable that makes the synthetic data concretely usable by downstream open-source cancer tools without any data agreement.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

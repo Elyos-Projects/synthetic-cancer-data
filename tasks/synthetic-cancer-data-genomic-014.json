@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-genomic-014",
+  "title": "Synthetic genomic/transcriptomic generator (GEO/TCGA-open) + privacy eval for high-dim data",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "genomics", "machine-learning", "bioinformatics", "software"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "M1 proved the pipeline on tabular clinical data. M2 extends to genomic/transcriptomic data — a second modality with its own statistical structure and a harder privacy surface: high-dimensional expression matrices require a different duplicate/DCR distance metric, and the MIA attack must be adapted for this domain. This task implements the genomic generator (from GEO/TCGA-open approved sources only) and extends the privacy harness with an appropriate high-dimensional distance metric for expression/mutation matrices. Differential privacy is applied if required by the M0 spec for this modality.",
+  "objective": "Implement the synthetic genomic/transcriptomic generator from approved GEO/TCGA-open sources: adapt the generation pipeline (008) for high-dimensional expression/mutation matrices; define and implement an appropriate DCR/duplicate distance metric for high-dimensional data; apply DP if the M0 spec requires it for genomic data (with declared ε); integrate with the CI provenance and privacy-gate linters.",
+  "acceptanceCriteria": [
+    "Generator consumes only GEO/TCGA-open sources with status: approved in sources/allowlist.yml; per-series/file license terms verified; controlled-access TCGA tier and non-commercial sources excluded",
+    "Defines and implements an appropriate duplicate/DCR distance metric for high-dimensional expression/mutation matrices (addressing the open question from the PLAN); metric choice is documented and justified",
+    "Privacy gate extended for genomic data: MIA, DCR with the new high-dim metric, and near-duplicate detection all run against a frozen holdout the generator never saw",
+    "Differential privacy applied if the M0 spec (task 002) makes it mandatory for genomic data; ε budget declared and recorded per generation run",
+    "Reproducibility: fixed seeds, pinned versions, lockfiles, and regeneration manifest emitted per run",
+    "No raw genomic records from real patients appear in logs, commits, or outputs; Maintainer + Privacy reviewer review and merge the PR"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing the genomic/transcriptomic generator with high-dimensional privacy evaluation — the pipeline that synthetic-cancer-data-dataset-015 runs to produce the first gate-passing genomic synthetic dataset.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

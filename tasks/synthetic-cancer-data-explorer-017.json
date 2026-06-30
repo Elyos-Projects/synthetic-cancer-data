@@ -1,0 +1,31 @@
+{
+  "id": "synthetic-cancer-data-explorer-017",
+  "title": "Catalog/explorer over datasets + data cards + documented exports (no accounts/PII)",
+  "project": "synthetic-cancer-data",
+  "type": "code",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "software"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "pr",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "Discoverability is a prerequisite for adoption. With multiple synthetic datasets published, this task builds a static catalog/explorer so users can browse each dataset with its data card, privacy results, license, and export links — without accounts, login, or any collection of visitor PII. Built with the TypeScript/ESM stack per Elyos conventions. Depends on tasks 011 and 015 (published datasets).",
+  "objective": "Build a static catalog/explorer that renders each published synthetic dataset with its data card (including privacy-gate results, utility results, and license), links to raw exports, and the SYNTHETIC label prominently displayed; requires no account or login; collects no visitor PII; implemented with the TypeScript/ESM/pnpm stack.",
+  "acceptanceCriteria": [
+    "Users can browse each published dataset: data card (sources, license, access class, generation method, privacy-gate results, utility results, known limitations, intended use, SYNTHETIC label), links to raw exports, and the no-biological/clinical-claims policy",
+    "Explorer is fully static: no server-side state, no accounts, no login, collects no visitor PII",
+    "New datasets are added to the catalog by adding a data card entry — no manual catalog maintenance required",
+    "Deployed and publicly accessible (e.g. GitHub Pages or equivalent); Maintainer reviews and merges the PR; CI green"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A merged PR implementing a static dataset catalog/explorer — the M2 discoverability deliverable that surfaces the synthetic datasets with their data cards, privacy results, and export links to potential adopters and downstream users.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "MIT"
+}

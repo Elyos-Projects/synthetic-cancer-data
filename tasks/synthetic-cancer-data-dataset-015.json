@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-dataset-015",
+  "title": "Generate synthetic expression dataset v0 (passes privacy gate + independent audit)",
+  "project": "synthetic-cancer-data",
+  "type": "data",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "genomics", "bioinformatics"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "dataset",
+  "tokenEstimate": "large",
+  "status": "open",
+  "context": "With the genomic generator implemented (task 014), this task produces the first synthetic expression/transcriptomic dataset. The source must be an approved GEO/TCGA-open entry; the holdout must be frozen before generation; and the dataset must pass the privacy gate with the high-dimensional distance metrics. As with the tabular dataset (011), an independent audit is required before publication. This is the M2 genomic deliverable and the second gate-passing dataset in the project's portfolio.",
+  "objective": "Run the genomic/transcriptomic generation pipeline on an approved GEO/TCGA-open source to produce synthetic expression dataset v0: freeze the holdout split; generate with reproducible seeds/versions/manifest; run the privacy harness (including the high-dim DCR metric) and confirm all thresholds pass; run the utility harness; attach a complete data card; stage for independent audit before publishing.",
+  "acceptanceCriteria": [
+    "Dataset generated from a GEO/TCGA-open source with status: approved in sources/allowlist.yml; per-series/file license terms verified; no controlled-access or non-commercial data used; input-provenance manifest records exact source version and hash",
+    "Privacy gate passes with the high-dimensional metrics: MIA AUC ≤ 0.60; zero synthetic records within the near-duplicate threshold of any real training record (using the high-dim distance metric from task 014); DCR clean",
+    "Utility report published: fidelity battery scores and TSTR result vs. train-on-real baseline reported honestly; privacy/utility tradeoff stated explicitly",
+    "Complete data card attached with all required fields including the mandatory SYNTHETIC label, generation seeds/versions, ε if DP applied, privacy-gate results, and utility results; passes CI data-card linter",
+    "Dataset is reproducible from its regeneration manifest",
+    "Dataset does not publish until an independent privacy audit (analogous to task 012) signs off"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "Synthetic expression dataset v0 with regeneration manifest, privacy-gate results, utility report, and complete data card — ready for independent audit and, upon sign-off, publication under the declared license.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC0-1.0"
+}

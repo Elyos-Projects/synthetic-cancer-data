@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-sustain-022",
+  "title": "Sustainability/maintenance plan (reviewer rotation + throughput ceiling + outcome tracking)",
+  "project": "synthetic-cancer-data",
+  "type": "writing",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "data-governance", "software"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "A project that depends on a few named reviewers is fragile if those reviewers leave. The sustainability plan for synthetic-cancer-data must define how the project continues after initial delivery: reviewer rotation and response-time SLAs, a throughput ceiling that throttles new releases when the review backlog exceeds capacity, outcome tracking (quarterly reports per the template from task 018), archival with DOIs to prevent orphaning, and the governance escalation path. Depends on task 020 (adopter secured).",
+  "objective": "Write the sustainability and maintenance plan for the project post-delivery: reviewer rotation with response-time SLAs, a throughput ceiling policy, quarterly outcome tracking per the template from task 018, archival strategy ensuring datasets are not orphaned if the steward seat turns over, and the governance escalation path for edge cases.",
+  "acceptanceCriteria": [
+    "Reviewer rotation plan: how the license/access, privacy, and domain reviewer seats are rotated; response-time SLAs for each reviewer role; process for recruiting replacements when a seat turns over",
+    "Throughput ceiling: explicit policy on when new release requests are throttled (e.g. if review backlog exceeds N releases or reviewer response time exceeds SLA); how contributors are notified",
+    "Outcome tracking: quarterly outcome reports per the template from task 018 are scheduled and owned; metrics tracked are outcome-based (gate-passing releases, adopter usage, downloads) not vanity metrics",
+    "Archival strategy: datasets archived with DOIs (Zenodo/institutional) so they remain citable and accessible if the steward seat turns over; archival responsibility assigned",
+    "Governance escalation path: how edge cases (borderline source, contested threshold, conflict of interest) are escalated to Elyos governance; recorded",
+    "Maintainer reviews and signs off the plan"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "A sustainability and maintenance plan document (e.g. docs/sustainability.md) covering reviewer rotation, throughput ceiling, outcome tracking, archival strategy, and governance escalation — the M3 living-project deliverable ensuring the project does not stagnate after initial delivery.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

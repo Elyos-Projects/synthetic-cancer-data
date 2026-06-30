@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-adopter-020",
+  "title": "Secure steward adoption + ≥1 documented downstream use of the synthetic data",
+  "project": "synthetic-cancer-data",
+  "type": "research",
+  "lane": "donated",
+  "priority": "medium",
+  "domain": ["cancer-research", "synthetic-data", "community", "data-governance"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The project's Definition of Shipped is not met until a named steward has actually used the synthetic data in real method, teaching, or CI work. verifiedNeed flips to true only when this is confirmed. The engagement started in tasks 007 and 013; this task closes the loop: a steward commits to adoption, a concrete downstream use is documented, and the build-vs-mothball/pivot rule is applied if no adopter materializes by the decision date. Per CLAUDE.md, the deed is 'delivered, not merged'.",
+  "objective": "Close the adopter loop: secure at least one named steward (benchmark consortium, bioinformatics course, OSS cancer tool, or open-data archive) who commits to adopt and actually uses the synthetic data in method/teaching/CI work; document at least one concrete downstream use; if no adopter is secured by the decision date, apply the build-vs-mothball/pivot rule and record the decision.",
+  "acceptanceCriteria": [
+    "At least 1 named steward commits in writing to adopting the synthetic data and has actually used it in a concrete downstream application (method development, CI testing, teaching, or archival hosting)",
+    "At least 1 documented downstream use: a repository, course material, publication, or CI run that explicitly uses a synthetic-cancer-data release",
+    "verifiedNeed flips to true and is recorded in the project record once a confirmed use is documented",
+    "Driven by a dated partner-acquisition plan: if no adopter is secured by the stated decision date, the build-vs-mothball/pivot rule is applied and recorded — pivot the last-mile beneficiary (e.g. hand the harness + an illustrative dataset to a bioinformatics course) or mothball to maintenance-only, rather than declaring shipped with no real beneficiary",
+    "Maintainer reviews and records the adoption status"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "A closed-loop adoption record: named steward, documented downstream use, verifiedNeed status update, and (if needed) the build-vs-mothball/pivot decision — the final M3 gate before the project can declare 'shipped' under the Elyos quality bar.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

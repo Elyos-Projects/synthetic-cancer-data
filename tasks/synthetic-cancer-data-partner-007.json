@@ -1,0 +1,32 @@
+{
+  "id": "synthetic-cancer-data-partner-007",
+  "title": "Steward/adopter outreach + reviewer-seat staffing (license + privacy + domain)",
+  "project": "synthetic-cancer-data",
+  "type": "research",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "community", "data-governance"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "Per Elyos 'delivered, not merged', a synthetic dataset that no one uses is not shipped. The project's Definition of Shipped requires at least one downstream adopter (steward) who actually uses the synthetic data in method, teaching, or CI work. Additionally, the M0 exit criteria require named reviewer seats: a License/access reviewer, an independent Privacy/ML reviewer, and a Domain reviewer — all are hard exit gates (empty seats mean M0 cannot exit). This task starts that outreach at cold-start. No steward, adopter, or reviewer is yet secured.",
+  "objective": "Initiate steward/adopter outreach (candidate benchmark consortium, bioinformatics course, open-source cancer tool, or open-data archive) and begin staffing the three required reviewer seats (License/access reviewer, independent Privacy/ML reviewer, Domain reviewer); record all contacts, responses, and open questions in a tracking document; establish a dated decision timeline for the build-vs-mothball rule.",
+  "acceptanceCriteria": [
+    "At least 3 candidate stewards/adopters identified and contacted: candidate pool should include at least one open cancer-bioinformatics benchmark effort, one bioinformatics/computational-oncology course, and one maintained open-source cancer tool or open-data archive",
+    "All three reviewer seats have at least one candidate named and contacted: License/access reviewer, independent Privacy/ML reviewer (must be independent of any future generator author), and Domain reviewer (oncology-aware/bioinformatics)",
+    "A tracking document records each outreach: contact, date, response status, and next action",
+    "A dated build-vs-mothball decision timeline is established: if no adopter is secured by the decision date, the project will pivot or mothball per the PLAN rule rather than declaring shipped with no beneficiary",
+    "Progress document reviewed and noted by the Maintainer"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md"
+  ],
+  "output": "A steward-outreach and reviewer-staffing tracking document (e.g. docs/partner-outreach.md) recording contacts, response status, and the dated build-vs-mothball decision timeline — the foundation for securing the adopter required by the Definition of Shipped.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

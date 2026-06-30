@@ -1,0 +1,34 @@
+{
+  "id": "synthetic-cancer-data-privacy-002",
+  "title": "Privacy-evaluation specification (MIA/attribute/DCR/duplicate + thresholds + holdout split + DP-ε policy + re-test cadence)",
+  "project": "synthetic-cancer-data",
+  "type": "design-spec",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "machine-learning", "bioinformatics"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "synthetic-cancer-data must not publish any synthetic dataset until it passes a quantitative privacy-leakage gate. 'Synthetic' is not automatically private: a generative model can memorize and re-emit real records, and even aggregate-trained synthetic data can enable membership-inference or attribute-inference attacks. The M0 privacy-evaluation specification is the second co-equal cold-start gate (alongside the source allow-list). It must define the full attack battery with numeric blocking thresholds, the frozen holdout split protocol, the differential-privacy policy, and the re-test cadence that all later generation and audit tasks implement. No steward, adopter, or independent reviewer is yet secured.",
+  "objective": "Write the M0 privacy-evaluation specification that defines: the attack battery (MIA, attribute-inference, DCR, exact+near-duplicate detection); numeric blocking thresholds (MIA AUC ≤ 0.60, zero near-duplicates, DCR clean, attribute-inference not better than marginals); the frozen holdout split protocol (generator never sees the holdout; auditor independent of generator author); the differential-privacy ε-budget policy (declared in the data card; per-modality mandatory vs. optional decision); and the re-evaluation cadence (releases re-tested against updated attack suite).",
+  "acceptanceCriteria": [
+    "Defines the attack battery: membership-inference (MIA) with balanced member/non-member sets drawn from train vs. holdout, attribute-inference against sensitive attributes, distance-to-closest-record (DCR) comparing synthetic↔train vs. synthetic↔holdout distributions, and exact + near-duplicate detection",
+    "Sets numeric blocking thresholds: MIA AUC ≤ 0.60 (ideal ≈ 0.50 = random chance); zero synthetic records within the duplicate threshold of any real training record; DCR synthetic↔train must not be systematically closer than synthetic↔holdout; attribute-inference not meaningfully better than marginals",
+    "Fixes the frozen holdout split protocol: split seed and ratio are recorded; the generator never sees the holdout; the privacy auditor must be independent of the generator's author (no self-grading)",
+    "States the differential-privacy policy: whether DP (DP-SGD/PATE) is mandatory per modality, how the ε budget is declared and recorded in the data card, and how it interacts with the MIA/DCR gate",
+    "Defines the re-evaluation cadence: how often published releases are re-tested against the current attack suite, what triggers a re-test, and what happens when a release no longer passes (re-generate, withdraw, or flag)",
+    "Reviewed and signed off by an independent Privacy reviewer and the Maintainer"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A reviewed privacy-evaluation specification document (e.g. docs/privacy-eval-spec.md) that synthetic-cancer-data-privacyharness-009 implements, synthetic-cancer-data-audit-012 applies, and all future generation tasks are gated against. The spec is the binding contract for the project's privacy guarantee.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

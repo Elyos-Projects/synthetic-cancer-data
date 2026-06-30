@@ -1,0 +1,34 @@
+{
+  "id": "synthetic-cancer-data-audit-012",
+  "title": "Independent privacy audit + utility report + complete data card for v0",
+  "project": "synthetic-cancer-data",
+  "type": "research",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "bioinformatics", "machine-learning"],
+  "riskTier": "medium",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "medium",
+  "status": "open",
+  "context": "The M0 privacy spec requires that the privacy gate be run and signed off by a reviewer independent of the generator's author (no self-grading). This task is that independent audit for the first synthetic tabular-clinical dataset (v0 from task 011). The auditor re-runs the privacy harness on the delivered dataset, checks all thresholds, reviews the utility report for honesty, and signs off the complete data card. This is the kill-gate: if no useful and gate-passing dataset can be produced, M2 expansion pauses and the approach is reassessed. The dataset is not published until this task is complete.",
+  "objective": "Perform the independent privacy audit of synthetic tabular-clinical dataset v0: re-run the privacy harness (MIA, attribute-inference, DCR, near-duplicate detection) as the independent reviewer (not the generator's author); verify all thresholds pass; review the utility report for honest tradeoff disclosure; sign off the complete data card; record the M1 kill-gate go/no-go decision; publish the audit report alongside the dataset.",
+  "acceptanceCriteria": [
+    "Privacy harness re-run by a reviewer independent of the generator's author (no self-grading): MIA AUC ≤ 0.60, zero near-duplicates to any real training record, and DCR clean are all confirmed independently",
+    "Utility report reviewed for honesty: TSTR vs. real baseline is stated explicitly with the privacy/utility tradeoff; no cherry-picking or suppression of poor metrics",
+    "Complete data card reviewed: all required fields present, SYNTHETIC label present, known limitations honestly stated, no biological/clinical claims",
+    "Audit report published (even if pass): records the attacker AUC, near-duplicate count, DCR outcome, and the auditor's independence attestation; no raw real records in the report (aggregate metrics only)",
+    "M1 kill-gate decision recorded: if a useful and gate-passing dataset is confirmed, M2 can proceed; if not, the go/no-go outcome and reassessment plan are recorded before any M2 work begins",
+    "Dataset published under the declared license only after this audit sign-off"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "An independent privacy audit report (aggregate metrics only, no raw real records) confirming the v0 dataset passes all privacy-gate thresholds; signed data card; honest utility report; and the M1 kill-gate decision record — together constituting the M1 Definition of Done and authorizing publication.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}

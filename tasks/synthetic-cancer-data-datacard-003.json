@@ -1,0 +1,33 @@
+{
+  "id": "synthetic-cancer-data-datacard-003",
+  "title": "Data-card / datasheet schema (mandatory SYNTHETIC label + provenance + privacy/utility fields)",
+  "project": "synthetic-cancer-data",
+  "type": "design-spec",
+  "lane": "donated",
+  "priority": "high",
+  "domain": ["cancer-research", "synthetic-data", "privacy", "data-governance", "software"],
+  "riskTier": "low",
+  "urgent": false,
+  "deliverable": "document",
+  "tokenEstimate": "small",
+  "status": "open",
+  "context": "Every synthetic dataset published by synthetic-cancer-data must carry a complete, machine-validatable data card enforced as a CI gate. The card binds the provenance record (sources + licenses + access class), the generation manifest (method + seeds + library versions + ε if DP), the privacy-gate results, the utility results, the known limitations, the intended use, and the mandatory 'SYNTHETIC — NOT REAL PATIENT DATA / not for clinical use' label. Without a schema for these cards, CI cannot enforce completeness and datasets can publish without the required documentation. No steward or reviewer is yet secured.",
+  "objective": "Define the machine-validatable data-card schema that every published synthetic-cancer-data release must attach, covering: all provenance fields; the mandatory SYNTHETIC label embedded in data, card, and filenames; privacy-gate result fields; utility result fields; the no-biological/clinical-claims usage policy statement; and the CI validation hook that blocks publishing an incomplete card.",
+  "acceptanceCriteria": [
+    "Schema requires: sources + licenses + access class, generation method + seeds + library versions + ε (if DP), privacy-gate results (MIA AUC, DCR outcome, duplicate-detection outcome, attack-suite version), utility results (fidelity battery summary, TSTR result vs. real baseline), known limitations, intended use, and outputLicense",
+    "Schema mandates the 'SYNTHETIC — NOT REAL PATIENT DATA / not for clinical use' label as a non-nullable, non-overridable field embedded in data + card + filenames so it cannot be lost in redistribution",
+    "Schema includes the no-biological/clinical-claims usage policy statement: synthetic data is for method development and testing only; no result computed on it constitutes a finding about cancer biology or any patient",
+    "Card is machine-validatable (JSON Schema or equivalent); a missing or incomplete card is a CI failure — no card → dataset is not published",
+    "Reviewer (Maintainer + Domain reviewer) signs off that the schema captures all provenance and safety fields required by the PLAN"
+  ],
+  "resources": [
+    "planning/projects/synthetic-cancer-data/PLAN.md",
+    "CLAUDE.md",
+    "docs/good-deed-definition.md",
+    "packages/schema/src/schemas.ts"
+  ],
+  "output": "A reviewed data-card schema definition (e.g. schemas/data-card.schema.json or equivalent) plus a specification document describing each field's purpose and the CI enforcement contract — the schema that synthetic-cancer-data-repo-004 wires into CI and that all generation tasks (011, 015, 019) must satisfy.",
+  "requestor": "jdev1977",
+  "verifiedNeed": false,
+  "outputLicense": "CC-BY-4.0"
+}
