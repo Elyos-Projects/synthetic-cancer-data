@@ -72,7 +72,7 @@ false sense of safety.
 barrier and most "synthetic" datasets ship without any privacy audit. However, a **named partner or
 steward who will adopt and use the output** — a benchmark consortium, a bioinformatics course, or a
 specific open-source cancer tool that will wire the fixtures into CI — is **TO BE SECURED**. The
-proposal's need is credible, but per the Elyos quality bar ("delivered, not merged"), securing a
+proposal's need is credible, but per the Hee-Lee Oss quality bar ("delivered, not merged"), securing a
 committed downstream adopter is a first-class M0/M1 objective and a precondition for declaring the
 project *shipped*. `verifiedNeed` stays `false` until then.
 
@@ -151,7 +151,7 @@ generator** (no self-grading), mirroring an external-review discipline.
 
 **Out of scope (explicit)**
 - **Any use of controlled-access data** (dbGaP, EGA, individual-level biobanks) or **any identifiable
-  patient data**, as training input or otherwise. Hard refusal under Elyos + cancer guardrails — not a
+  patient data**, as training input or otherwise. Hard refusal under Hee-Lee Oss + cancer guardrails — not a
   deprioritized item. Attempting it (incl. laundering it through a "synthetic" step) is refused and
   flagged.
 - **Any non-commercial source (COSMIC, OncoKB) in the generative training set** — excluded so output
@@ -201,8 +201,8 @@ A **data-generation + evaluation pipeline** project (with supporting tooling), n
 7. **Publish** — versioned dataset + data card + privacy/utility report + CI fixtures; archived to an
    open repository (Zenodo/institutional) with a **DOI** for citability via the steward.
 
-**Tech stack (honest, polyglot).** Elyos conventions favor **TypeScript / ESM / pnpm**, and that is
-used for the Elyos-facing surface: the **catalog**, the **data-card schema + validator**, the **CI
+**Tech stack (honest, polyglot).** Hee-Lee Oss conventions favor **TypeScript / ESM / pnpm**, and that is
+used for the Hee-Lee Oss-facing surface: the **catalog**, the **data-card schema + validator**, the **CI
 provenance/privacy-gate linter**, and the explorer. The **generative modeling and privacy/utility
 evaluation**, however, live in the scientific **Python** ecosystem (numpy/pandas/scikit-learn,
 synthetic-data libraries, DP libraries, torch where needed) because that is where the credible,
@@ -227,7 +227,7 @@ clean (TS orchestrates + gates; Python generates + evaluates) and both run in CI
 work. The two gates are co-equal and both are blocking.**
 
 ### Hard boundary — controlled-access & identifiable data are out of scope (cancer guardrail, binding)
-The Elyos cancer guardrails are binding here: **only open-access / aggregate / de-identified data may
+The Hee-Lee Oss cancer guardrails are binding here: **only open-access / aggregate / de-identified data may
 be used.** **Controlled-access sources — dbGaP, EGA, and individual-level biobanks — and ANY
 identifiable patient data are OUT OF SCOPE and never acceptable**, including:
 - Using them as **training input** to a generative model (their statistics must never flow into a
@@ -330,7 +330,7 @@ before it ships — per the binding cancer guardrails.
 **Definition of Shipped (project level).** ≥ 3 privacy-gate-passing synthetic datasets across ≥ 2
 modalities, each with a complete data card and an **independent privacy audit**; a published
 privacy-and-utility evaluation harness; **drop-in CI fixtures**; and **at least one downstream adopter
-that has actually used the synthetic data** in method/teaching/CI work. Per Elyos, *delivered ≠
+that has actually used the synthetic data** in method/teaching/CI work. Per Hee-Lee Oss, *delivered ≠
 merged* — the data must be in a beneficiary's hands and used.
 
 **Per-deed Definition of Done.** Acceptance criteria met + CI green (schema/data-card/provenance/
@@ -380,7 +380,7 @@ attack suite); (d) sustainability/maintenance plan live. Depends on M2.
 ## Work breakdown
 
 The itemized, schema-mapped backlog lives in [`TASKS.md`](./TASKS.md), organized by the milestones
-above (M0–M3) plus a sized backlog. Each task maps to an Elyos Task JSON with a type, size, risk tier,
+above (M0–M3) plus a sized backlog. Each task maps to a Hee-Lee Oss Task JSON with a type, size, risk tier,
 deliverable, dependencies, and reviewer. M0 deliberately front-loads **both** the licensing/access
 guardrails and the privacy-evaluation spec before any data is generated.
 
@@ -390,7 +390,7 @@ guardrails and the privacy-evaluation spec before any data is generated.
 - **License/access reviewer:** TBD — approves every allow-list entry; vetoes any controlled-access or
   non-commercial-in-generation source. **Naming a qualified person is a hard M0 exit criterion.**
   Fallback if empty: no source advances past `pending`, no generation begins, M0 cannot exit;
-  maintainer escalates to Elyos governance (and may engage pro-bono counsel).
+  maintainer escalates to Hee-Lee Oss governance (and may engage pro-bono counsel).
 - **Independent privacy / ML reviewer:** TBD — runs the privacy gate and signs off each release;
   **must be independent of the generator's author** (no self-grading). **Hard M0 exit seat.**
 - **Domain reviewer (oncology-aware / bioinformatics):** TBD — plausibility + honest-limitations
@@ -400,7 +400,7 @@ guardrails and the privacy-evaluation spec before any data is generated.
   and (ideally) hosts+DOIs the datasets. **TO BE SECURED** — required for "shipped."
 - **Partner / requestor:** method developers, students, educators, low-resource researchers (diffuse
   beneficiary class); a named representative is TO BE SECURED. Interim requestor: `jdev1977`.
-- **Elyos governance/board:** arbiter for edge cases (a borderline source, a contested privacy
+- **Hee-Lee Oss governance/board:** arbiter for edge cases (a borderline source, a contested privacy
   threshold) under the published conflict-of-interest/veto checklist.
 
 ## Dependencies & integrations
@@ -409,10 +409,10 @@ guardrails and the privacy-evaluation spec before any data is generated.
   statistics (per-source terms verified at intake).
 - **Generation & evaluation ecosystem (Python):** numpy/pandas/scikit-learn, synthetic-data
   libraries, differential-privacy libraries, and torch where needed.
-- **Elyos-facing tooling (TypeScript/ESM/pnpm):** catalog, data-card schema + validator, CI
+- **Hee-Lee Oss-facing tooling (TypeScript/ESM/pnpm):** catalog, data-card schema + validator, CI
   provenance/privacy-gate/data-card linter, explorer.
 - **Archival / citability:** Zenodo or an institutional repository for DOIs (via the steward).
-- **Elyos pieces:** Task schema (`packages/schema`), CLI workspace/PR flow (`packages/cli`,
+- **Hee-Lee Oss pieces:** Task schema (`packages/schema`), CLI workspace/PR flow (`packages/cli`,
   `packages/core`), governance proposal/registry process. **Donated lane** — humans run their own
   agents; no funded/metered runs planned (any future one needs `fundedBudgetUsd` + a hard cap).
 
@@ -440,7 +440,7 @@ guardrails and the privacy-evaluation spec before any data is generated.
   information through a generated dataset**. That is addressed by the privacy gate above, treated as a
   first-class, blocking control rather than a checkbox.
 - **Secrets handling:** no API keys/tokens are needed for open sources; any credentials stay out of
-  logs, receipts, and commits per Elyos rules. The donated lane never runs headless or authenticates
+  logs, receipts, and commits per Hee-Lee Oss rules. The donated lane never runs headless or authenticates
   an agent. Privacy-eval reports never embed raw real records (only aggregate metrics).
 - **PII:** by construction the pipeline ingests only open-access/aggregate/de-identified data; the
   privacy gate is the safeguard that de-identified inputs don't yield re-identifiable synthetic output.
@@ -487,9 +487,9 @@ guardrails and the privacy-evaluation spec before any data is generated.
 
 - Project proposal: `governance/proposals/synthetic-cancer-data.md` (TO BE WRITTEN — no proposal file
   exists yet; this PLAN currently leads).
-- Elyos work rules: `CLAUDE.md`
+- Hee-Lee Oss work rules: `CLAUDE.md`
 - Good Deed Definition & risk tiers: `docs/good-deed-definition.md`
-- Elyos cancer-track guardrails: `planning/ROADMAP.md` (Track 8 domain guardrails)
+- Hee-Lee Oss cancer-track guardrails: `planning/ROADMAP.md` (Track 8 domain guardrails)
 - Task JSON schema: `packages/schema/src/schemas.ts`
 - TCGA / NCI Genomic Data Commons (open-access tier data-use terms); GEO; PRIDE; SEER / GLOBOCAN
   aggregate statistics
@@ -562,7 +562,7 @@ Twenty-five specific improvements were identified during planning and **applied*
 
 ## Review sign-off
 
-A completeness + correctness pass was performed against the PLAN_SPEC 17-section structure, the Elyos
+A completeness + correctness pass was performed against the PLAN_SPEC 17-section structure, the Hee-Lee Oss
 CLAUDE.md rules, the good-deed definition, the binding cancer guardrails, and the Task schema.
 
 **Completeness.** All 17 required H2 sections are present and in order (Executive summary → Problem &
@@ -583,7 +583,7 @@ measurable exit criteria; metrics carry baseline + target.
   derivative escalates to high with oncologist + advocate blocking review and "not medical advice." ✔
 - *Provenance on every assertion:* data card + regeneration manifest + input-provenance hashes
   required by CI on every release. ✔
-- *Elyos rules:* donated lane (no headless/agent auth); MIT code / CC0|CC-BY data / CC-BY docs;
+- *Hee-Lee Oss rules:* donated lane (no headless/agent auth); MIT code / CC0|CC-BY data / CC-BY docs;
   outcome-based "delivered ≠ merged"; no for-profit primary benefit; honest "TO BE SECURED" for the
   unsecured steward/reviewers; `verifiedNeed: false`. ✔
 

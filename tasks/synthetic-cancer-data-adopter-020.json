@@ -25,7 +25,7 @@
     "CLAUDE.md",
     "docs/good-deed-definition.md"
   ],
-  "output": "A closed-loop adoption record: named steward, documented downstream use, verifiedNeed status update, and (if needed) the build-vs-mothball/pivot decision — the final M3 gate before the project can declare 'shipped' under the Elyos quality bar.",
+  "output": "A closed-loop adoption record: named steward, documented downstream use, verifiedNeed status update, and (if needed) the build-vs-mothball/pivot decision — the final M3 gate before the project can declare 'shipped' under the Hee-Lee Oss quality bar.",
   "requestor": "jdev1977",
   "verifiedNeed": false,
   "outputLicense": "CC-BY-4.0"

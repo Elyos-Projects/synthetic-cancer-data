@@ -122,10 +122,10 @@ peer-reviewed model: https://pmc.ncbi.nlm.nih.gov/articles/PMC12446092/). *Stren
 cancer-specific; same data model as the real registry so code written on it runs on real data after
 approval; longitudinal pathways; governed by the data custodian; published methodology. *Weaknesses /
 gaps:* it is **trained on real confidential registry data** under a controlled governance partnership
-— a route Elyos categorically refuses; England-only; release cadence is slow and institutional;
+— a route Hee-Lee Oss categorically refuses; England-only; release cadence is slow and institutional;
 fidelity validation and per-record privacy metrics are not transparently published as a reusable
 harness; not packaged as drop-in CI fixtures for OSS tools. Crucially, Simulacrum's higher fidelity
-exists *because* it uses the real data Elyos won't touch — so Elyos cannot win on fidelity, only on
+exists *because* it uses the real data Hee-Lee Oss won't touch — so Hee-Lee Oss cannot win on fidelity, only on
 openness/redistributability/audit-transparency.
 
 **Synthea / SyntheticMass (MITRE).** Rules-and-model-based synthetic patient generator; 1M+ MA
@@ -138,7 +138,7 @@ from real statistical structure; not designed for genomic method development.
 **SDV / CTGAN / TVAE (DataCebo, ex-MIT DAI Lab).** The dominant open tabular synthesis + evaluation
 library (GaussianCopula → CTGAN/TVAE), with SDMetrics for fidelity/privacy
 (https://github.com/sdv-dev/sdv, https://github.com/sdv-dev/CTGAN). *Strengths:* mature, multi-table,
-constraints, large eval ecosystem — exactly the engine Elyos should *use*. *Weaknesses:* domain-
+constraints, large eval ecosystem — exactly the engine Hee-Lee Oss should *use*. *Weaknesses:* domain-
 agnostic (no cancer biology), no built-in formal privacy guarantee, default privacy metrics are the
 distance-based ones the literature critiques; not a cancer dataset, a toolkit.
 
@@ -146,7 +146,7 @@ distance-based ones the literature critiques; not a cancer dataset, a toolkit.
 systems' data, enabling IRB-free exploration (https://mdclone.com/services/synthetic-data/). *
 Strengths:* enterprise-grade, statistically faithful, integrated with EHRs. *Weaknesses:* **proprietary,
 closed, behind health-system walls**; trained on real patient data; not redistributable, not open, not
-a public good — the opposite of Elyos's positioning.
+a public good — the opposite of Hee-Lee Oss's positioning.
 
 **OMOP / OHDSI / EHDEN synthetic ecosystem.** Synthea→OMOP CDM datasets (1k/100k/2.8M) on AWS Open
 Data, plus dbt-synthea ETL (https://registry.opendata.aws/synthea-omop/,
@@ -162,7 +162,7 @@ https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7936459/). *Strengths:* zero privac
 based, not trained on patients), gold-standard truth sets for benchmarking variant callers, strong in
 the genomic lane. *Weaknesses:* simulate *reads/variants*, not realistic *cohort-level* clinical+
 molecular joint distributions; tuning to realistic tumour heterogeneity is hard; no clinical/outcome
-linkage. This is a partial competitor for M2 — Elyos should **complement** (cohort-level joint
+linkage. This is a partial competitor for M2 — Hee-Lee Oss should **complement** (cohort-level joint
 clinical+expression), not re-implement read simulation.
 
 **Differential-privacy synthetic-data research (NIST challenges, SDNist, academic DP-SGD/PATE/
@@ -187,7 +187,7 @@ benchmarked, public toolkits. *Weaknesses:* general-domain, non-oncology; DP uti
    oncology fixtures. High-leverage, concrete, low-fidelity-tolerant.
 3. **A transparent, reusable cancer privacy+utility *evaluation* harness.** Simulacrum and MDClone do
    not publish a reusable MIA/DCR/TSTR harness; SDMetrics/Synth-MIA/SDNist exist but are
-   domain-agnostic. Elyos can publish the **cancer-tuned** battery (driver co-occurrence fidelity,
+   domain-agnostic. Hee-Lee Oss can publish the **cancer-tuned** battery (driver co-occurrence fidelity,
    survival-TSTR, subgroup/outlier worst-case MIA) — itself a citable contribution.
 4. **Teaching-grade datasets with honest limitation cards.** Bioinformatics courses currently improvise
    on tiny TCGA slices or restricted data; a labeled, documented, "safe to share in a classroom"
@@ -195,7 +195,7 @@ benchmarked, public toolkits. *Weaknesses:* general-domain, non-oncology; DP uti
 5. **Cohort-level joint clinical+molecular synthesis** (vs read-level simulators that lack clinical
    linkage and vs general EHR generators that lack molecular depth).
 
-**Honest constraint:** because Elyos refuses controlled/real individual data, it *cannot* match
+**Honest constraint:** because Hee-Lee Oss refuses controlled/real individual data, it *cannot* match
 Simulacrum/MDClone fidelity. The winnable territory is **openness + redistributability + audit
 transparency + CI/teaching utility**, not maximal realism.
 

@@ -18,7 +18,7 @@
     "Throughput ceiling: explicit policy on when new release requests are throttled (e.g. if review backlog exceeds N releases or reviewer response time exceeds SLA); how contributors are notified",
     "Outcome tracking: quarterly outcome reports per the template from task 018 are scheduled and owned; metrics tracked are outcome-based (gate-passing releases, adopter usage, downloads) not vanity metrics",
     "Archival strategy: datasets archived with DOIs (Zenodo/institutional) so they remain citable and accessible if the steward seat turns over; archival responsibility assigned",
-    "Governance escalation path: how edge cases (borderline source, contested threshold, conflict of interest) are escalated to Elyos governance; recorded",
+    "Governance escalation path: how edge cases (borderline source, contested threshold, conflict of interest) are escalated to Hee-Lee Oss governance; recorded",
     "Maintainer reviews and signs off the plan"
   ],
   "resources": [
