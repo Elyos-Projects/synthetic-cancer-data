@@ -6,7 +6,7 @@ Cancer-method development has a chicken-and-egg problem. The realistic individua
 
 **Definition of shipped:** modalities, each with a complete data card and an **independent privacy audit**; a published privacy-and-utility evaluation harness; **drop-in CI fixtures**; and **at least one downstream adopter that has actually used the synthetic data** in method/teaching/CI work. Per Hee-Lee Oss, *
 
-This is an **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Platform: https://github.com/jdev1977/hee-lee-oss
+This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Get started: https://github.com/Hee-Lee-Oss-Projects/hee-lee-oss-downloads
 
 ## Plan
 - [PLAN.md](./PLAN.md) — robust enterprise plan (vision, architecture, roadmap, risks; includes an applied-improvements appendix + review sign-off)
