@@ -6,7 +6,7 @@ Cancer-method development has a chicken-and-egg problem. The realistic individua
 
 **Definition of shipped:** modalities, each with a complete data card and an **independent privacy audit**; a published privacy-and-utility evaluation harness; **drop-in CI fixtures**; and **at least one downstream adopter that has actually used the synthetic data** in method/teaching/CI work. Per Hee-Lee Oss, *
 
-This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Get started: https://github.com/Hee-Lee-Oss-Projects/hee-lee-oss-downloads
+This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it with their own coding agent, and open a PR. Get started: https://github.com/HeeLeeOss/hee-lee-oss-downloads
 
 ## Plan
 - [PLAN.md](./PLAN.md) — robust enterprise plan (vision, architecture, roadmap, risks; includes an applied-improvements appendix + review sign-off)
@@ -16,7 +16,7 @@ This is a **Hee-Lee Oss** good-deed project. Contributors pull a task, do it wit
 ## Contribute
 ```bash
 hee-lee-oss browse
-hee-lee-oss next --repo Hee-Lee-Oss-Projects/synthetic-cancer-data --no-fork
+hee-lee-oss next --repo HeeLeeOss/synthetic-cancer-data --no-fork
 ```
 
 ## Licensing & review
